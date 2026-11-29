@@ -25,22 +25,28 @@ classDiagram
     }
     class Order {
         +order_id: int
+        +address: Address
         +created_at: datetime
         +delivered_at: datetime
         +status: OrderStatus
+        +courier: Courier
+        +Order(order_id, address, created_at)
         +mark_delivered(at) None
     }
     class Courier {
         +name: str
+        +orders: list~Order~
         +assign(order) None
         +active_orders() list~Order~
     }
-    Courier "1" o-- "0..4" Order : активні
+    Courier "0..1" o-- "*" Order : orders
     Order "*" --> "1" Address
     Order "*" --> "1" OrderStatus
+    Courier ..> OrderStatus : використовує
+    note for Courier "Правило: не більше 4 активних (ASSIGNED) замовлень"
 ```
 
-Агрегація `Courier o-- Order`: курʼєр має не більше 4 активних замовлень.
+Агрегація `Courier o-- Order`: курʼєр зберігає свої замовлення; одночасно активних (призначених) не більше 4.
 Винятки `CourierOverloadedError` і `OrderStateError` наслідують `DeliveryError`; класи залежать від них (залежність).
 
 ## Запуск
