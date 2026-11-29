@@ -57,5 +57,20 @@ python -m pytest
 ```
 Класи нічого не друкують і не читають вводу; час передається параметрами.
 
+## CI
+
+Конвеєр GitHub Actions (`.github/workflows/ci.yml`) запускається на кожен push і pull request у `main`.
+
+Стадії:
+1. **test**: встановлює pytest і запускає `python -m pytest`.
+2. **build**: виконується лише після успішної `test`, збирає Docker-образ з `Dockerfile` і запускає його один раз.
+
+Локальний запуск образу:
+```
+docker build -t delivery-app .
+docker run --rm delivery-app
+```
+Образ друкує той самий вивід, що й `python main.py`. Тести та файли розробки в образ не потрапляють (див. `.dockerignore`).
+
 ## Автори
 Polina Prokopenko (діаграма, код, тести), Kateryna Cherevatenko (рев'юер)
