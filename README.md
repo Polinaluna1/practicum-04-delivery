@@ -58,4 +58,4 @@ python -m pytest
 Класи нічого не друкують і не читають вводу; час передається параметрами.
 
 ## Автори
-Пара: Polina Prokopenko, Kateryna Cherevatenko
+Polina Prokopenko (діаграма, код, тести), Kateryna Cherevatenko (рев'юер)
