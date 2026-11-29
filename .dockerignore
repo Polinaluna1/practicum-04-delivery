@@ -1,0 +1,10 @@
+.git
+.github
+.gitlab-ci.yml
+tests
+**/__pycache__
+.pytest_cache
+.venv
+*.md
+conftest.py
+requirements.txt
