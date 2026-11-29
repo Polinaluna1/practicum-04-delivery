@@ -51,5 +51,5 @@ python -m pytest
 ```
 Класи нічого не друкують і не читають вводу; час передається параметрами.
 
-## Автор
-Пара: Polina Prokopenko
+## Автори
+Пара: Polina Prokopenko, Kateryna Cherevatenko
